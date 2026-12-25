@@ -42,7 +42,7 @@ Réponse JSON { "reponse": "..." }
   information autonome
 - **Retriever** : ChromaDB (base vectorielle locale, persistante dans
   `./chromadb`)
-- **Modèle d'embedding** : `text-embedding-001` (Google)
+- **Modèle d'embedding** : `Gemini-embedding-001` (Google)
 - **Génération** : `gemini-3.5-flash-lite` (Google AI Studio), appelé en
   transport REST (`transport="rest"`) pour éviter les blocages réseau liés
   au protocole gRPC
