@@ -67,7 +67,7 @@ class Question(BaseModel):
     historique: list[Tour] = Field(default_factory=list)
 
 
-#Reformule une question de suivi ("c'est tout ?", "et comment les contacter ?") en question autonome
+
 REFORMULATION_PROMPT = """Tu prépares la recherche documentaire d'un assistant du Bureau des Passeports du Sénégal,
 dont la base documentaire est rédigée en français.
 À partir des derniers échanges ci-dessous et de la dernière question de la personne, réécris cette
