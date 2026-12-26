@@ -1,0 +1,18 @@
+.chat-panel {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Sur mobile, le bouton menu flotte en haut à gauche : on lui laisse la place au-dessus des messages */
+@media (max-width: 960px) {
+  .chat-panel:not(:has(.welcome)) {
+    padding-top: 52px;
+  }
+}

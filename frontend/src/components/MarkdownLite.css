@@ -1,0 +1,50 @@
+.md > :first-child {
+  margin-top: 0;
+}
+.md > :last-child {
+  margin-bottom: 0;
+}
+
+.md p + p,
+.md p + .md-list,
+.md .md-list + p {
+  margin-top: 10px;
+}
+
+.md strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.md-heading {
+  font-weight: 700;
+}
+
+.md-list {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+}
+
+.md-list:first-child {
+  margin-top: 0;
+}
+
+.md-list li {
+  padding-left: 2px;
+}
+
+.md-list li::marker {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.md code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}

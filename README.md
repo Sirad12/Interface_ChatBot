@@ -23,7 +23,7 @@ Question utilisateur
 POST /chat (FastAPI)
        │
        ▼
-Embedding de la question — Gemini text-embedding-001
+Embedding de la question — Gemini-embedding-001
        │
        ▼
 Retrieval — recherche des chunks les plus proches (ChromaDB, ./chromadb)
@@ -32,12 +32,15 @@ Retrieval — recherche des chunks les plus proches (ChromaDB, ./chromadb)
 Génération — Gemini 3.5 Flash-Lite répond à partir du contexte récupéré
        │
        ▼
-Réponse JSON { "reponse": "..." }
+Réponse JSON { "reponse": "...", "sources": [{ "id": "...", "extrait": "..." }] }
 ```
 
-- **Données** : documents rassemblés à partir des informations officielles
-  du Ministère de l'Intérieur et de la DGSE (documents requis, tarifs,
-  délais, procédures)
+- **Données** : fiches rassemblées à partir des informations officielles
+  du Ministère de l'Intérieur et de la Sécurité publique, de la Direction
+  générale des Impôts et des Domaines (DGID, application SenTimbre), de la
+  Direction générale de la Police nationale, du Ministère des Affaires
+  étrangères et du Consulat général du Sénégal à Paris (documents requis,
+  tarifs, délais, procédures, contacts et numéros utiles)
 - **Chunking** : découpage manuel par thématique — un chunk = une
   information autonome
 - **Retriever** : ChromaDB (base vectorielle locale, persistante dans
@@ -49,12 +52,39 @@ Réponse JSON { "reponse": "..." }
 
 ## Lancer le projet en local
 
+### 1. Backend (API RAG)
+
 ```bash
 pip install -r requirements.txt
 cp .env.example .env          # puis coller votre clé API Gemini
 python ingest.py              # vectorise et indexe la base de connaissances
-python main.py                # démarre l'API sur http://localhost:8500
 ```
+
+Après une modification de `data/knowledge_base.json`, relancez `python ingest.py`
+puis redémarrez `python main.py` pour que l'API charge les nouvelles fiches.
+
+### 2. Frontend (interface de chat React)
+
+```bash
+cd frontend
+npm install
+npm run build                 # génère frontend/dist, servi par FastAPI sur /
+cd ..
+python main.py                # démarre l'application sur http://localhost:8500
+```
+
+Ouvrir **http://localhost:8500** : l'interface de chat est servie directement par
+l'API, aucune page vitrine.
+
+Pour développer l'interface avec rechargement à chaud :
+
+```bash
+python main.py                # terminal 1 — API sur http://localhost:8500
+cd frontend && npm run dev    # terminal 2 — http://localhost:5173 (proxy /chat vers 8500)
+```
+
+L'interface peut aussi pointer vers une API distante via `VITE_API_URL` au build
+(`VITE_API_URL=https://mon-api.exemple.fr npm run build`).
 
 ## Tester l'API
 
@@ -71,9 +101,17 @@ curl -X POST http://localhost:8500/chat \
 Réponse attendue (exemple) :
 ```json
 {
-  "reponse": "Voici les documents requis pour une première demande de passeport, selon la situation du demandeur : Pour un majeur : la carte nationale d'identité (CNI) originale en cours de validité ; une copie certifiée conforme de la CNI ; un certificat de nationalité ou un ancien passeport ; une quittance attestant du paiement des frais. Pour un enfant mineur : une autorisation parentale ; la copie certifiée conforme de la carte nationale d'identité du père ou de la mère ; un certificat de prise en charge délivré par la mairie ou la justice..."
+  "reponse": "Voici les documents requis pour une première demande de passeport, selon la situation du demandeur : Pour un majeur : la carte nationale d'identité (CNI) originale en cours de validité ; une copie certifiée conforme de la CNI ; un certificat de nationalité ou un ancien passeport ; une quittance attestant du paiement des frais. Pour un enfant mineur : une autorisation parentale ; la copie certifiée conforme de la carte nationale d'identité du père ou de la mère ; un certificat de prise en charge délivré par la mairie ou la justice...",
+  "sources": [
+    { "id": "doc-majeur", "extrait": "Pour une première demande de passeport, un majeur doit fournir : ..." },
+    { "id": "doc-mineur", "extrait": "Pour un enfant mineur, la demande de passeport doit être accompagnée : ..." }
+  ]
 }
 ```
+
+Le champ `sources` contient les fiches réellement récupérées dans ChromaDB pour la
+question (identifiant de la fiche + extrait) ; il est exposé par l'API mais n'est pas
+affiché dans l'interface de chat.
 
 ## Lancer avec Docker
 
@@ -90,13 +128,40 @@ Chatbot-BDPP/
 ├── data/                    # base de connaissances (chunks)
 ├── chromadb/                 # base vectorielle persistante (générée par ingest.py)
 ├── ingest.py                  # vectorisation + indexation ChromaDB
-├── test_retrieval.py
-├── main.py                    # API FastAPI (route /chat)
+├── main.py                    # API FastAPI (route /chat, sert le frontend compilé)
 ├── requirements.txt
-├── Dockerfile
+├── Dockerfile                 # build multi-étapes (frontend + backend)
+├── frontend/                  # interface de chat React + Vite
+│   ├── public/mascot/         # mascotte 3D (PNG transparents)
+│   ├── src/
+│   │   ├── components/        # sidebar, chat, modales, mascotte
+│   │   ├── hooks/             # conversations, thème, media queries
+│   │   ├── lib/               # client API, stockage local
+│   │   └── styles/            # tokens de thème (clair/sombre), base
+│   └── vite.config.js
 ├── .gitignore
+├── .env.example
 └── README.md
 ```
+
+### Fonctionnalités de l'interface
+
+- Discussion immédiate (écran d'accueil avec mascotte et suggestions cliquables)
+- Historique des conversations enregistré dans le navigateur (localStorage) :
+  rouvrir, nouvelle discussion, supprimer avec confirmation
+- Réponses mises en forme ; bouton « Copier » sur les réponses et sur les messages envoyés
+- Modifier un message envoyé : le message est remplacé, la réponse est régénérée et
+  les échanges suivants sont retirés (si c'est le premier message, le titre de la
+  conversation suit)
+- Message vocal : dictée dans la zone de saisie (Web Speech API, Chrome / Edge en
+  français) ; la transcription se fait sur l'appareil lorsque le navigateur dispose du
+  pack français (plus réactive, le pack est préparé automatiquement au premier usage),
+  sinon via le service en ligne du navigateur ; l'écoute reste active pendant les pauses
+  et c'est vous qui l'arrêtez (bouton carré), le texte reconnu est alors envoyé
+  automatiquement ; le bouton micro est masqué si le navigateur ne propose pas la dictée
+- Indicateur de génération avec la mascotte, états d'erreur avec « Réessayer »
+- Thème clair / sombre, responsive (sidebar en panneau latéral sur mobile),
+  animations douces respectant `prefers-reduced-motion`
 
 ---
 *Réalisée par Ndeye Sira Dia — Étudiante en Licence 3 Big Data & IA*

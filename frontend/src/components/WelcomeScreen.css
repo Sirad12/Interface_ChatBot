@@ -1,0 +1,205 @@
+.welcome {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: clamp(4px, 1.5vh, 12px) 24px clamp(8px, 2vh, 20px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  justify-content: safe center;
+  text-align: center;
+}
+
+.welcome-hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-bottom: clamp(2px, 1.2vh, 8px);
+  animation: welcome-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.welcome-halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(237, 233, 255, 0.9) 38%,
+    rgba(201, 189, 251, 0.42) 62%,
+    transparent 72%
+  );
+  filter: blur(2px);
+  pointer-events: none;
+}
+:root[data-theme='dark'] .welcome-halo {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(141, 123, 242, 0.3) 0%,
+    rgba(102, 80, 217, 0.2) 45%,
+    transparent 70%
+  );
+}
+
+.welcome-mascot {
+  position: relative;
+  width: auto;
+  height: clamp(130px, 22vh, 180px);
+  user-select: none;
+  filter: drop-shadow(0 18px 26px rgba(25, 22, 56, 0.14));
+  animation: mascot-float 6.5s ease-in-out infinite;
+}
+
+@keyframes mascot-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes welcome-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.welcome-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  animation: welcome-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s both;
+}
+
+.welcome-title-main {
+  font-size: clamp(30px, 2.4vw + 16px, 50px);
+  color: var(--ink);
+}
+
+.welcome-title-accent {
+  font-size: clamp(22px, 1.8vw + 10px, 38px);
+  background: linear-gradient(95deg, var(--primary) 0%, #9a7ff2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 2px;
+}
+
+.welcome-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 720px;
+  margin-top: clamp(8px, 1.6vh, 14px);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  text-wrap: balance;
+  animation: welcome-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.12s both;
+}
+
+.welcome-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: clamp(14px, 3vh, 26px);
+  animation: welcome-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.18s both;
+}
+
+.suggestion {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  white-space: nowrap;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+.suggestion:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-strong);
+  background: var(--surface-solid);
+  color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+.suggestion:active {
+  transform: translateY(0);
+}
+
+.suggestion-icon {
+  flex: none;
+  color: var(--ink-soft);
+  transition: color 0.18s ease;
+}
+.suggestion:hover .suggestion-icon {
+  color: var(--primary);
+}
+
+/* Fenêtres peu hautes : on réduit le robot et on resserre les espacements pour que tout reste visible */
+@media (max-height: 700px) {
+  .welcome-mascot {
+    height: clamp(104px, 19vh, 132px);
+  }
+  .welcome-suggestions {
+    margin-top: 14px;
+  }
+}
+
+/* Fenêtres très basses : la description disparaît, le robot est réduit encore */
+@media (max-height: 540px) {
+  .welcome-mascot {
+    height: clamp(96px, 18vh, 120px);
+  }
+  .welcome-text {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .welcome {
+    justify-content: flex-start;
+    padding: 20px 16px 16px;
+  }
+  .welcome-text {
+    font-size: 14px;
+  }
+  .welcome-suggestions {
+    gap: 8px;
+    margin-top: 22px;
+  }
+  .suggestion {
+    padding: 10px 15px;
+    font-size: 13px;
+  }
+}

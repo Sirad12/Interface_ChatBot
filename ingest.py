@@ -36,12 +36,9 @@ def main():
     client = chromadb.PersistentClient(path="./chromadb")
     print(f"{len(chunks)} chunks chargés")
 
-    #Collection
-    try:
-        client.delete_collection(COLLECTION_NAME)
-    except Exception: 
-        pass 
-    collection = client.create_collection(COLLECTION_NAME)
+    #Collection : get_or_create + upsert pour garder la même collection
+    #(les fiches existantes sont mises à jour, les nouvelles ajoutées ; redémarrer main.py pour qu'il voie les nouveaux ids)
+    collection = client.get_or_create_collection(COLLECTION_NAME)
 
     #Les embeddings
     ids, embeddings,documents = [], [], []
@@ -53,7 +50,15 @@ def main():
         documents.append(chunk["text"])
         print(f" {chunk['id']} traité !")
 
-    collection.add(embeddings=embeddings, ids=ids, documents=documents)
+    #Supprime les fiches retirées de la base de connaissances
+    ids_connus = set(ids)
+    obsoletes = [i for i in collection.get(include=[])["ids"] if i not in ids_connus]
+    if obsoletes:
+        collection.delete(ids=obsoletes)
+        print(f" {len(obsoletes)} ancienne(s) fiche(s) supprimée(s) : {', '.join(obsoletes)}")
+
+    collection.upsert(embeddings=embeddings, ids=ids, documents=documents)
+    print(f"Indexation terminée : {collection.count()} fiches dans '{COLLECTION_NAME}'")
 
 if __name__ == "__main__":
     main()

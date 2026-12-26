@@ -21,11 +21,19 @@
   },
   {
     "id": "paiement-quittance",
-    "text": "Le paiement des frais de passeport se fait auprès de la Direction de l'Enregistrement, des Domaines et du Timbre, ou en ligne via la plateforme Sénégal Services. Une quittance est remise après paiement ; elle est indispensable pour la suite de la démarche."
+    "text": "Le paiement des frais de passeport donne lieu à une quittance (timbre fiscal). Il se fait auprès de la Direction de l'Enregistrement, des Domaines et du Timbre (ou du Centre des Services fiscaux de rattachement), ou en ligne via l'application SenTimbre de la DGID. Une quittance est remise après paiement ; elle est indispensable pour la suite de la démarche (prise de rendez-vous et dépôt du dossier)."
+  },
+  {
+    "id": "quittance-prix",
+    "text": "Question fréquente : « La quittance coûte combien ? » La quittance de paiement correspond au timbre fiscal, dont le montant est égal aux frais du passeport. Pour un passeport ordinaire au Sénégal, le coût est de 20 000 FCFA, que ce soit pour une première demande ou un renouvellement. Le tarif est réduit à 10 000 FCFA pour le passeport étudiant, sur présentation d'un certificat de scolarité ou d'une carte d'étudiant valide. Le paiement se fait auprès de la Direction de l'Enregistrement, des Domaines et du Timbre ou en ligne via l'application SenTimbre, qui délivre la quittance."
+  },
+  {
+    "id": "sentimbre",
+    "text": "SenTimbre est l'application mobile officielle de la Direction générale des Impôts et des Domaines (DGID) pour acheter et utiliser le timbre fiscal. Depuis le 20 juillet 2026, c'est l'unique application d'acquisition et de consommation du timbre fiscal reconnue sur l'ensemble du territoire national. Pour obtenir un timbre ou une quittance de passeport : 1) téléchargez SenTimbre, gratuite sur Google Play et l'App Store (ou accessible via Max IT avec le service « FAY SAMA IMPOT »), et créez un compte avec votre numéro de téléphone ; 2) validez votre compte avec le code reçu par SMS ; 3) choisissez le type de timbre ou de quittance dont vous avez besoin ; 4) payez en ligne via Orange Money ; 5) recevez immédiatement votre timbre numérique, doté d'un QR code unique, à présenter sans impression au service destinataire. Le support de la DGID répond au 78 831 11 11 ou au 78 851 11 11."
   },
   {
     "id": "tarifs-locaux",
-    "text": "Au Sénégal, le renouvellement du passeport coûte 20 000 FCFA. Le passeport étudiant coûte 10 000 FCFA sur présentation d'un certificat de scolarité ou d'une carte d'étudiant valide."
+    "text": "Au Sénégal, le passeport ordinaire coûte 20 000 FCFA (première demande comme renouvellement). Le passeport étudiant coûte 10 000 FCFA sur présentation d'un certificat de scolarité ou d'une carte d'étudiant valide. Ce montant correspond au timbre / à la quittance à obtenir auprès de la Direction de l'Enregistrement, des Domaines et du Timbre ou via l'application SenTimbre."
   },
   {
     "id": "tarifs-diaspora",
@@ -41,7 +49,7 @@
   },
   {
     "id": "delai-traitement",
-    "text": "Le délai officiel de traitement d'une demande de passeport est de 30 jours ouvrables. Dans la pratique, ce délai varie généralement entre 3 et 8 semaines selon la région et la période de l'année, les commissariats de Dakar traitant un volume de demandes nettement plus important que ceux des autres régions."
+    "text": "Selon le Ministère de l'Intérieur et de la Sécurité publique, le délai de traitement d'une demande de passeport ordinaire est de 2 semaines. Les dossiers des élèves, des étudiants et des personnes devant faire l'objet d'une évacuation sanitaire sont traités en priorité. En pratique, le délai peut varier selon la région et la période : les commissariats de Dakar traitent un volume de demandes nettement plus important que ceux des autres régions."
   },
   {
     "id": "procedure-urgence",
@@ -58,5 +66,33 @@
   {
     "id": "conseil-voyage",
     "text": "Il est recommandé de renouveler son passeport au moins 6 mois avant son expiration, car de nombreux pays exigent que le passeport reste valable au minimum 6 mois après la date de retour prévue pour autoriser l'entrée sur leur territoire."
+  },
+  {
+    "id": "contact-misp",
+    "text": "Comment contacter le Ministère de l'Intérieur et de la Sécurité publique (MISP), dont dépend le Bureau des Passeports ? Adresse : Place Washington, Dakar 4002, Sénégal. Téléphone : +221 33 889 91 00. E-mail : contact@interieur.gouv.sn. Site : interieur.gouv.sn."
+  },
+  {
+    "id": "contact-police",
+    "text": "Comment contacter la police ou un commissariat ? Pour une demande de passeport, adressez-vous au commissariat de police dont dépend votre domicile ; il n'existe pas de numéro de téléphone unique pour chaque commissariat. La Direction générale de la Police nationale (DGPN) est joignable au (+221) 33 889 36 61 et par e-mail à brppolice@interieur.gouv.sn ; son siège se trouve au Ministère de l'Intérieur, Place Washington, Dakar. Site : policenationale.gouv.sn. En cas d'urgence, appelez Police Secours au 17 (24h/24)."
+  },
+  {
+    "id": "contact-dpetv",
+    "text": "La Direction de la Police des étrangers et des Titres de voyage (DPETV) est le service de la Police nationale compétent pour les passeports. Selon le Ministère de l'Intérieur, pour en savoir plus sur le passeport ordinaire, il faut s'adresser à la DPETV (voir les articles 771 et suivants du Code général des impôts). Les services aux usagers de la Police nationale sont présentés sur policenationale.gouv.sn ; la DGPN est joignable au (+221) 33 889 36 61."
+  },
+  {
+    "id": "contact-consulat",
+    "text": "Comment contacter un consulat du Sénégal ? À l'étranger, la demande de passeport se fait auprès de l'ambassade ou du consulat du Sénégal du pays de résidence. Exemple : le Consulat général du Sénégal à Paris, 22 rue de l'Amiral Hamelin, 75116 Paris ; téléphone : +33 1 44 05 38 48 ; e-mail : contact-paris@diplomatie.gouv.sn ; site : consulsen-paris.gouv.sn ; prise de rendez-vous en ligne sur paris.consulat.sn. Le consulat général à Bordeaux dispose du site consulsen-bordeaux.gouv.sn."
+  },
+  {
+    "id": "contact-mae",
+    "text": "Comment contacter le Ministère des Affaires étrangères ? Adresse : 2, Place de l'Indépendance, Dakar (BP 4044). Téléphone : (+221) 33 889 13 00 ; fax : (+221) 33 823 54 96. E-mail : contact@diplomatie.gouv.sn. Site : diplomatie.gouv.sn."
+  },
+  {
+    "id": "contact-dgid",
+    "text": "Comment contacter la Direction générale des Impôts et des Domaines (DGID), qui délivre le timbre fiscal et la quittance de passeport ? Adresse : 31, Rue de Thiong x Vincens, Dakar-Plateau. Téléphone : +221 33 889 20 02. Support Allo DGID : 78 831 11 11 ou 78 851 11 11. E-mail : contact@dgid.sn. Site : dgid.sn. Horaires d'ouverture : du lundi au vendredi, de 8h00 à 17h00. La DGID dispose de 28 centres des services fiscaux (CSF) répartis sur le territoire."
+  },
+  {
+    "id": "contact-urgences",
+    "text": "Numéros utiles et urgences au Sénégal : Police Secours 17 (24h/24), Sapeurs-Pompiers 18, numéro vert 800 00 20 20 (numéros publiés par le Ministère de l'Intérieur et de la Sécurité publique). Pour un timbre ou une quittance de passeport, le support de la DGID répond au 78 831 11 11 ou au 78 851 11 11. Pour prendre rendez-vous pour un passeport à Dakar, le serveur vocal Africatel AVS est au 88 628 19 01 (appel surtaxé environ 400 FCFA l'unité)."
   }
 ]

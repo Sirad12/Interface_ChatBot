@@ -1,0 +1,28 @@
+.messages-inner {
+  width: 100%;
+  max-width: var(--content-w);
+  margin: 0 auto;
+  padding: 22px 24px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: thread-in 0.24s ease both;
+}
+
+@keyframes thread-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .messages-inner {
+    padding: 16px 14px 8px;
+    gap: 16px;
+  }
+}

@@ -1,0 +1,125 @@
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  gap: 10px;
+  height: 100dvh;
+  padding: 8px;
+  overflow: hidden;
+}
+
+.main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--main-bg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.main-menu-btn {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink-soft);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.main-menu-btn:hover {
+  background: var(--surface-solid);
+  color: var(--primary);
+}
+
+/* Motifs de points décoratifs de la carte principale */
+.main-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.decor-dots {
+  position: absolute;
+  background-image: radial-gradient(circle, var(--decor-dot) 1.5px, transparent 1.8px);
+  background-size: 17px 17px;
+}
+
+.decor-dots-tr {
+  top: 10px;
+  right: 12px;
+  width: 250px;
+  height: 160px;
+  -webkit-mask-image: radial-gradient(120% 120% at 82% 12%, #000 18%, rgba(0, 0, 0, 0.55) 45%, transparent 74%);
+  mask-image: radial-gradient(120% 120% at 82% 12%, #000 18%, rgba(0, 0, 0, 0.55) 45%, transparent 74%);
+}
+
+.decor-dots-ml {
+  top: 21%;
+  left: 10px;
+  width: 110px;
+  height: 90px;
+  -webkit-mask-image: radial-gradient(closest-side, #000 25%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 25%, transparent 100%);
+}
+
+.decor-dots-br {
+  right: 14px;
+  bottom: 19%;
+  width: 96px;
+  height: 120px;
+  -webkit-mask-image: radial-gradient(closest-side, #000 25%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 25%, transparent 100%);
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  background: rgba(25, 22, 56, 0.38);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  animation: drawer-fade 0.2s ease both;
+}
+
+@keyframes drawer-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 960px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .decor-dots-ml {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .decor-dots-br {
+    display: none;
+  }
+  .main {
+    border-radius: 20px;
+  }
+}
