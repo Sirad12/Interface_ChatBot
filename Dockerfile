@@ -18,4 +18,4 @@ COPY --from=frontend /frontend/dist ./frontend/dist
 
 EXPOSE 8500
 
-CMD ["sh", "-c", "rm -rf /app/chromadb && python ingest.py && uvicorn main:app --host 0.0.0.0 --port 8500"]
+CMD ["sh", "-c", "rm -rf /app/chromadb && python ingest.py && uvicorn main:app --host 0.0.0.0 --port ${PORT:-8500}"]

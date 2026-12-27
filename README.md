@@ -121,6 +121,42 @@ docker build -t votre_pseudo/chatbot-rag .
 docker run -p 8500:8500 -e GOOGLE_API_KEY=votre_cle_gemini votre_pseudo/chatbot-rag
 ```
 
+Le conteneur écoute sur le port `$PORT` s'il est fourni par l'hébergeur, sinon 8500.
+
+## Déploiement (backend hébergé + interface sur GitHub Pages)
+
+Le backend (FastAPI + ChromaDB + Gemini) doit tourner sur un hébergeur qui exécute Docker ;
+GitHub Pages ne sert que l'interface statique (frontend compilé).
+
+### 1. Backend (Render, Railway, Fly.io…)
+
+1. Créer un service Docker à partir du dépôt GitHub.
+2. Variables d'environnement :
+   - `GOOGLE_API_KEY` : la clé API Gemini (jamais dans le dépôt) ;
+   - `FRONTEND_ORIGINS` : `https://sirad12.github.io` pour autoriser le frontend GitHub Pages
+     (séparer plusieurs origines par des virgules).
+3. Noter l'URL publique du service, par exemple `https://chatbot-bdpp.onrender.com`.
+
+### 2. Interface sur GitHub Pages
+
+Le workflow `.github/workflows/pages.yml` compile `frontend/` et le publie sur GitHub Pages
+à chaque push, avec `VITE_BASE=/<nom-du-depot>/` et l'API pointée vers la variable de dépôt
+`VITE_API_URL`.
+
+1. GitHub : Settings → Secrets and variables → Actions → Variables → New repository variable
+   `VITE_API_URL` = l'URL du backend (sans `/chat` à la fin).
+2. GitHub : Settings → Pages → Build and deployment → Source : **GitHub Actions**.
+3. Pousser sur la branche par défaut (ou Actions → « Déployer l'interface sur GitHub Pages » →
+   Run workflow). L'interface est publiée sur `https://<pseudo>.github.io/<nom-du-depot>/`.
+
+Pour un build manuel vers GitHub Pages (sans le workflow) :
+
+```bash
+cd frontend
+VITE_API_URL=https://chatbot-bdpp.onrender.com VITE_BASE=/Interface_ChatBot/ npm run build
+npx gh-pages -d dist
+```
+
 ## Structure du projet
 
 ```
@@ -139,6 +175,7 @@ Chatbot-BDPP/
 │   │   ├── lib/               # client API, stockage local
 │   │   └── styles/            # tokens de thème (clair/sombre), base
 │   └── vite.config.js
+├── .github/workflows/pages.yml # publication de l'interface sur GitHub Pages
 ├── .gitignore
 ├── .env.example
 └── README.md

@@ -3,7 +3,7 @@ import { AlertIcon, CheckIcon, CopyIcon, PencilIcon, RefreshIcon } from './Icons
 import MarkdownLite from './MarkdownLite.jsx';
 import './Message.css';
 
-const AVATAR_SRC = '/mascot/mascot-avatar.png';
+const AVATAR_SRC = `${import.meta.env.BASE_URL}mascot/mascot-avatar.png`;
 const MAX_EDIT_HEIGHT = 220;
 
 function CopyButton({ text, label = 'Copier la réponse' }) {
