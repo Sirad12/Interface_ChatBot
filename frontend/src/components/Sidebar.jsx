@@ -45,7 +45,7 @@ export default function Sidebar({
     >
       <div className="sidebar-brand">
         <span className="brand-avatar">
-          <img src="/mascot/mascot-avatar.png" alt="" width="46" height="46" />
+          <img src={`${import.meta.env.BASE_URL}mascot/mascot-avatar.png`} alt="" width="46" height="46" />
         </span>
         <div className="brand-text">
           <span className="brand-name">Passeport Assistant</span>

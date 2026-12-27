@@ -31,7 +31,7 @@ export default function WelcomeScreen({ onAsk }) {
         <div className="welcome-halo" aria-hidden="true" />
         <img
           className="welcome-mascot"
-          src="/mascot/mascot-wave.png"
+          src={`${import.meta.env.BASE_URL}mascot/mascot-wave.png`}
           alt="Mascotte Passeport Assistant, un petit robot blanc et violet qui salue"
           width="616"
           height="900"
