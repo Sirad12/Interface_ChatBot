@@ -16,6 +16,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 COPY --from=frontend /frontend/dist ./frontend/dist
 
+#Indexe ChromaDB au build à partir des embeddings pré-calculés (data/embeddings.json) : démarrage rapide, sans clé API
+RUN python ingest.py --from-cache
+
 EXPOSE 8500
 
-CMD ["sh", "-c", "rm -rf /app/chromadb && python ingest.py && uvicorn main:app --host 0.0.0.0 --port ${PORT:-8500}"]
+CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${PORT:-8500}"]

@@ -63,6 +63,10 @@ python ingest.py              # vectorise et indexe la base de connaissances
 Après une modification de `data/knowledge_base.json`, relancez `python ingest.py`
 puis redémarrez `python main.py` pour que l'API charge les nouvelles fiches.
 
+Les embeddings sont mis en cache dans `data/embeddings.json` (versionné) : seules les fiches
+nouvelles ou modifiées appellent l'API Gemini. Après un `python ingest.py`, committez aussi
+ce fichier pour que le build Docker puisse indexer sans clé API.
+
 ### 2. Frontend (interface de chat React)
 
 ```bash
@@ -122,6 +126,8 @@ docker run -p 8500:8500 -e GOOGLE_API_KEY=votre_cle_gemini votre_pseudo/chatbot-
 ```
 
 Le conteneur écoute sur le port `$PORT` s'il est fourni par l'hébergeur, sinon 8500.
+L'index ChromaDB est construit au build de l'image à partir de `data/embeddings.json` :
+le conteneur démarre directement sur uvicorn, sans ré-indexation ni appel Gemini au lancement.
 
 ## Déploiement (backend hébergé + interface sur GitHub Pages)
 
@@ -161,7 +167,7 @@ npx gh-pages -d dist
 
 ```
 Chatbot-BDPP/
-├── data/                    # base de connaissances (chunks)
+├── data/                    # base de connaissances (chunks) + embeddings.json (cache)
 ├── chromadb/                 # base vectorielle persistante (générée par ingest.py)
 ├── ingest.py                  # vectorisation + indexation ChromaDB
 ├── main.py                    # API FastAPI (route /chat, sert le frontend compilé)
